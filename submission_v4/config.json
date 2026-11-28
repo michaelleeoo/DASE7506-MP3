@@ -1,0 +1,1 @@
+{"original_bonus": 0.6, "adaptive_errors": true, "semantic_lookups": true, "extra_semantics": true, "thinking": false, "max_new_tokens": 512, "semantic_guard": false, "late_only": true, "only_failed": true, "submit_unchecked": true, "max_reviews": 1, "judge_threshold": 0.8, "max_comparisons": 5, "bidirectional": true}

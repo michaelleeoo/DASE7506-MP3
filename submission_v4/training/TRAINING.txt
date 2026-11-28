@@ -1,0 +1,43 @@
+The final adapter is supplied separately; grading loads these exact two files.
+No instructor reference adapter or full/merged base checkpoint is used.
+
+Data lineage:
+- 480 official training tasks and their train_memory.jsonl gold SQL.
+- Eight independent causal train rollouts per task select checked candidates.
+- The unchanged official scorer supplies train-only three-instance labels.
+- Among candidates that passed the public example, 53 tasks supplied 79
+  positive/negative preference pairs. Candidate order and SQL formatting
+  augmentation produced 316 A/B examples. No validation/test labels are fitted.
+
+Stage 1: SQL repair, 3 epochs, microbatch 2, accumulation 8, seed 7506,
+learning rate 0.0002, maximum sequence 4096. LoRA r=16, alpha=32, dropout=0.05,
+targets q/k/v/o projections and gate/up/down projections. Only A/B are trainable.
+Stage 2: SQL repair retention plus pairwise choice, 2 epochs, microbatch 1,
+accumulation 16, seed 7507, learning rate 0.0001, maximum sequence 1536.
+Comparison prompts retain only schema tables referenced by the two candidates.
+Long contexts retain the question prefix and feedback/candidate suffix.
+Stage 2 starts from Stage 1 epoch 3 and updates the SAME LoRA matrices.
+The final adapter is Stage 2 epoch 2. There is no adapter stacking or base merge.
+
+Training was performed on an available RTX 5070 Ti using PyTorch 2.7.1+cu128,
+Python 3.12.7, Transformers 4.53.2, PEFT 0.17.1, Accelerate 1.10.1 and
+Safetensors 0.8.0. Inference/reproduction is CPU-only. GPU is not required
+for grading. An interrupted long-context development attempt is not an input
+to the selected checkpoint; compact training restarted from Stage 1 epoch 3.
+
+To regenerate training inputs and adapters, run from the official package root
+with submission_v4/ on PYTHONPATH and the immutable base already provisioned
+at models/qwen3-0.6b. Install the pinned model dependencies and a suitable
+PyTorch CUDA build for development training:
+
+export PYTHONPATH="$PWD/submission_v4"
+export USE_TF=0
+python submission_v4/training/scripts/collect_feedback.py
+python submission_v4/training/scripts/train_lora.py
+python submission_v4/training/scripts/train_pair_compact.py
+
+The scripts write generated feedback under outputs/ and adapters under training/.
+The original dataset is supplied by the official package and is not redistributed.
+Recorded source/data/checkpoint hashes describe the actual training run.
+Training can vary across hardware; the submitted adapter, rather than a rerun
+or a reference adapter, is the authoritative artifact for reproducing the score.

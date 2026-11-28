@@ -1,0 +1,18 @@
+{
+  "official_manifest_files_verified_unchanged": 497,
+  "predictions_hash_matched": true,
+  "tasks": 240,
+  "correct": 197,
+  "accuracy": 82.08333333333333,
+  "maximum_tool_calls": 8,
+  "maximum_model_completions_per_task": 4,
+  "maximum_new_tokens_per_completion": 69,
+  "model_completions": 166,
+  "prompt_tokens": 70711,
+  "generated_tokens": 801,
+  "runtime_device": "cpu",
+  "actual_parameters": 606142464,
+  "exact_original_draft_first_check": true,
+  "all_tasks_have_three_grading_cases": true,
+  "adapter_hash_matched_runtime": true
+}

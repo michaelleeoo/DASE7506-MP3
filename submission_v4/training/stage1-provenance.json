@@ -1,0 +1,21 @@
+{
+  "training_complete": true,
+  "split": "train",
+  "tasks": 480,
+  "epochs": 3,
+  "trainable": "LoRA A/B only",
+  "checkpoints": {
+    "epoch-1": {
+      "adapter_config.json": "d47f57e898afb4b16e97a10def242f39cb67a174dd63ad79cc054263502feb08",
+      "adapter_model.safetensors": "88308bcd3c5f7012f3cd4b2471e7eedcf86979cb1e648b3a2a37f6b1b07eaadb"
+    },
+    "epoch-2": {
+      "adapter_config.json": "d47f57e898afb4b16e97a10def242f39cb67a174dd63ad79cc054263502feb08",
+      "adapter_model.safetensors": "1b1616eaab7da167caa84cec5e6e5d76e3e4176833ca06fce2a28a2e2edbcea1"
+    },
+    "epoch-3": {
+      "adapter_config.json": "d47f57e898afb4b16e97a10def242f39cb67a174dd63ad79cc054263502feb08",
+      "adapter_model.safetensors": "8f3fe31b0ff2905f23d7939fc8b0c3190650ad3dad73fc4b2a381fb4667f89ac"
+    }
+  }
+}

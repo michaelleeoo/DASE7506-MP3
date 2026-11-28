@@ -1,0 +1,57 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "runs": [
+    {
+      "module": "predict",
+      "wall_seconds": 403.75600314499997,
+      "cpu_seconds": 1350.5848460000002,
+      "sampled_peak_process_tree_rss_bytes": 4910678016,
+      "command": [
+        "/home/michael/.venvs/mp3-repro-v4/bin/python",
+        "-X",
+        "utf8",
+        "-m",
+        "mp3_sql.predict",
+        "--split",
+        "test",
+        "--workers",
+        "1",
+        "--method",
+        "submission_v4/submission.py",
+        "--checkpoint",
+        "submission_v4/config.json",
+        "--output",
+        "outputs/final-v4-cpu.json"
+      ]
+    },
+    {
+      "module": "score",
+      "wall_seconds": 8.913569610999957,
+      "cpu_seconds": 26.15879899999991,
+      "sampled_peak_process_tree_rss_bytes": 106377216,
+      "command": [
+        "/home/michael/.venvs/mp3-repro-v4/bin/python",
+        "-X",
+        "utf8",
+        "-m",
+        "mp3_sql.score",
+        "--split",
+        "test",
+        "--workers",
+        "4",
+        "--predictions",
+        "outputs/final-v4-cpu.json",
+        "--output",
+        "outputs/final-v4-cpu-score.json"
+      ]
+    }
+  ],
+  "measurement": "CPU: Linux wait/rusage including descendants; aggregate RSS: 20ms sampling."
+}
